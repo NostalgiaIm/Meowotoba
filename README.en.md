@@ -160,19 +160,30 @@ After installing and configuring the Android SDK, opt into the Android module:
 ./gradlew -PincludeAndroid :androidApp:assembleDebug
 ~~~
 
-### Run the Server
+### Run the Web App and Backend
 
-~~~bash
-./gradlew :server:run
+Start the web app in one PowerShell terminal:
+
+~~~powershell
+$env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot'
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+Set-Location E:\Meowotoba
+.\gradlew.bat :webApp:kobwebStop
+.\gradlew.bat :webApp:kobwebStart
 ~~~
 
-The server listens on http://localhost:8080 by default. Check that the process responds with:
+Open the web app at http://localhost:8081.
 
-~~~text
-GET /health
+Then open another PowerShell terminal and start the backend:
+
+~~~powershell
+$env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot'
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+Set-Location E:\Meowotoba
+.\gradlew.bat :server:run
 ~~~
 
-The health endpoint confirms only that Ktor can respond. It does not mean the database, authentication, or synchronization is operational.
+The backend listens on port 8082 by default.
 
 ### Start PostgreSQL
 

@@ -30,7 +30,7 @@ import io.ktor.http.HttpStatusCode
 import java.util.Date
 
 fun main() {
-    embeddedServer(Netty, port = 8080, module = Application::module)
+    embeddedServer(Netty, port = 8082, module = Application::module)
         .start(wait = true)
 }
 

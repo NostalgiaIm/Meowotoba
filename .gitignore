@@ -9,3 +9,5 @@ node_modules/
 
 # 仅用于本地 UI 设计验证，不随主工程发布。
 /UIDESIGNTEST/
+server/bin/
+server/build/
