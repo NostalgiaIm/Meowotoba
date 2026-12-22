@@ -5,9 +5,9 @@ server:
   files:
     dev:
       contentRoot: "build/processedResources/js/main/public"
-      script: "build/kotlin-webpack/js/developmentExecutable/webApp.js"
+      script: "build/kotlin-webpack/js/developmentExecutable/com-meowkotoba.js"
       api: "build/libs/webApp.jar"
     prod:
-      script: "build/kotlin-webpack/js/productionExecutable/webApp.js"
+      script: "build/kotlin-webpack/js/productionExecutable/com-meowkotoba.js"
       siteRoot: ".kobweb/site"
   port: 8081

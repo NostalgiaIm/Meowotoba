@@ -160,19 +160,26 @@ After installing and configuring the Android SDK, opt into the Android module:
 ./gradlew -PincludeAndroid :androidApp:assembleDebug
 ~~~
 
-### Run the Server
+### Run the Web App and Backend
 
-~~~bash
-./gradlew :server:run
+Make sure JAVA_HOME points to your JDK 21 installation and open two PowerShell terminals in the project root.
+
+Start the web app in one PowerShell terminal:
+
+~~~powershell
+.\gradlew.bat :webApp:kobwebStop
+.\gradlew.bat :webApp:kobwebStart
 ~~~
 
-The server listens on http://localhost:8080 by default. Check that the process responds with:
+Open the web app at http://localhost:8081.
 
-~~~text
-GET /health
+Then start the backend in the other terminal:
+
+~~~powershell
+.\gradlew.bat :server:run
 ~~~
 
-The health endpoint confirms only that Ktor can respond. It does not mean the database, authentication, or synchronization is operational.
+The backend listens on port 8082 by default.
 
 ### Start PostgreSQL
 

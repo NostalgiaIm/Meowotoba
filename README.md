@@ -159,19 +159,26 @@ Windows PowerShell：
 ./gradlew -PincludeAndroid :androidApp:assembleDebug
 ~~~
 
-### 启动服务端
+### 启动 Web 与服务端
 
-~~~bash
-./gradlew :server:run
+请确保 JAVA_HOME 指向 JDK 21 的安装目录，并在项目根目录打开两个 PowerShell 终端。
+
+先在一个 PowerShell 终端启动网页端：
+
+~~~powershell
+.\gradlew.bat :webApp:kobwebStop
+.\gradlew.bat :webApp:kobwebStart
 ~~~
 
-服务默认监听 http://localhost:8080。可通过以下端点检查服务进程：
+网页地址：http://localhost:8081
 
-~~~text
-GET /health
+再在另一个终端启动后端：
+
+~~~powershell
+.\gradlew.bat :server:run
 ~~~
 
-健康检查只证明 Ktor 服务可以响应请求；它不代表数据库已连接或认证、同步已经可用。
+后端默认监听端口：8082。
 
 ### 启动 PostgreSQL
 
